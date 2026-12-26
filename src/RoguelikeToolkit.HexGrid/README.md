@@ -1,7 +1,7 @@
 # RoguelikeToolkit.HexGrid
 
-Hex maps for turn-based games: coordinates, storage and symmetric field of view. Zero dependencies, `netstandard2.1`
-(Unity 2021.2+), and no reference to any engine.
+Hex maps for turn-based games: coordinates, storage, symmetric field of view and pathfinding. Zero dependencies,
+`netstandard2.1` (Unity 2021.2+), and no reference to any engine.
 
 ```csharp
 using RoguelikeToolkit.HexGrid;
@@ -42,5 +42,39 @@ save file.
   `HexGrid<bool>` of your own.
 
 The method is [Albert Ford's symmetric shadowcasting](https://www.albertford.com/shadowcasting/) (CC0), adapted to six sectors.
+
+## Pathfinding
+
+```csharp
+readonly struct Walking : IHexCost
+{
+    private readonly HexGrid<int> _terrain;      // 1 floor, 3 rubble, 0 wall
+    public Walking(HexGrid<int> terrain) => _terrain = terrain;
+    public int CostToEnter(Hex hex) => _terrain[hex];
+}
+
+// One actor, one destination.
+var pathfinder = new HexPathfinder(area);        // keep both and reuse them
+var path = new List<Hex>();
+if (pathfinder.TryFindPath(new Walking(terrain), player, stairs, minimumCost: 1, path, out var cost))
+{
+    player = path[0];                            // the start is not part of the path
+}
+
+// Many actors, the same destination.
+var chase = new HexGoalMap(area);
+chase.AddGoal(player);
+chase.Compute(new Walking(terrain));
+if (chase.TryGetNext(goblin, out var step)) { goblin = step; }
+```
+
+- **A cost is what it takes to enter a hex**, as a positive integer. 0 means it cannot be entered.
+- **An actor may stand where nobody can enter**, so a rule can treat occupied hexes as closed. The destination must be
+  open: when chasing someone, let the rule accept their hex.
+- **`minimumCost`** is the cheapest hex on the map. Too low only costs time. Too high would give wrong paths, so a cheaper hex
+  throws when the search meets it.
+- **Ties are a contract.** The same map gives the same path on every platform, so replays match.
+- **Goal values** make one goal less attractive than another: with a value of 5, it is chosen only when it is more than 5
+  cheaper to reach.
 
 Apache-2.0.

@@ -4,8 +4,8 @@
     <PackageId>RoguelikeToolkit.HexGrid</PackageId>
     <!-- Independent per-package versions: release-please tags look like hex-grid-v1.2.3. -->
     <MinVerTagPrefix>hex-grid-v</MinVerTagPrefix>
-    <Description>Hex grid building blocks for turn-based games: axial coordinates, rectangular map storage and symmetric field of view, with no engine dependency.</Description>
-    <PackageTags>hex;hexagon;grid;fov;field-of-view;shadowcasting;roguelike;unity;godot;netstandard</PackageTags>
+    <Description>Hex grid building blocks for turn-based games: axial coordinates, rectangular map storage, symmetric field of view and pathfinding, with no engine dependency.</Description>
+    <PackageTags>hex;hexagon;grid;fov;field-of-view;shadowcasting;pathfinding;astar;dijkstra-map;roguelike;unity;godot;netstandard</PackageTags>
   </PropertyGroup>
 
   <ItemGroup>
