@@ -26,6 +26,9 @@ if (seen.IsVisible(goblin)) { /* and the goblin sees the player */ }
 `Hex` is axial: `Q` grows to the east, `R` to the south-east. That is for hexes with a point at the top and y pointing
 down. The offset rows that make a map rectangular exist only inside `HexArea`, so game code never sees them.
 
+In Godot, a hexagonal `TileSet` with the "stairs right" layout and a horizontal offset axis has the same axes: tile `x` is `Q` and
+tile `y` is `R`. See the [sample](https://github.com/myarichuk/RoguelikeToolkit.Shared/tree/master/samples/GodotDungeon).
+
 `HexArea` indexes hexes row by row from the top-left. That order is a contract, so `HexGrid<T>.Cells` can go straight into a
 save file.
 
