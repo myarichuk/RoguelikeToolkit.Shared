@@ -1,0 +1,65 @@
+#nullable enable
+override RoguelikeToolkit.HexGrid.Hex.Equals(object? obj) -> bool
+override RoguelikeToolkit.HexGrid.Hex.GetHashCode() -> int
+override RoguelikeToolkit.HexGrid.Hex.ToString() -> string!
+override RoguelikeToolkit.HexGrid.HexArea.Equals(object? obj) -> bool
+override RoguelikeToolkit.HexGrid.HexArea.GetHashCode() -> int
+RoguelikeToolkit.HexGrid.Hex
+RoguelikeToolkit.HexGrid.Hex.Equals(RoguelikeToolkit.HexGrid.Hex other) -> bool
+RoguelikeToolkit.HexGrid.Hex.Hex() -> void
+RoguelikeToolkit.HexGrid.Hex.Hex(int q, int r) -> void
+RoguelikeToolkit.HexGrid.Hex.Neighbor(RoguelikeToolkit.HexGrid.HexDirection direction) -> RoguelikeToolkit.HexGrid.Hex
+RoguelikeToolkit.HexGrid.Hex.Q.get -> int
+RoguelikeToolkit.HexGrid.Hex.R.get -> int
+RoguelikeToolkit.HexGrid.Hex.S.get -> int
+RoguelikeToolkit.HexGrid.HexArea
+RoguelikeToolkit.HexGrid.HexArea.Count.get -> int
+RoguelikeToolkit.HexGrid.HexArea.Equals(RoguelikeToolkit.HexGrid.HexArea other) -> bool
+RoguelikeToolkit.HexGrid.HexArea.Height.get -> int
+RoguelikeToolkit.HexGrid.HexArea.HexArea() -> void
+RoguelikeToolkit.HexGrid.HexArea.HexArea(int width, int height) -> void
+RoguelikeToolkit.HexGrid.HexArea.HexAt(int index) -> RoguelikeToolkit.HexGrid.Hex
+RoguelikeToolkit.HexGrid.HexArea.TryGetIndex(RoguelikeToolkit.HexGrid.Hex hex, out int index) -> bool
+RoguelikeToolkit.HexGrid.HexArea.Width.get -> int
+RoguelikeToolkit.HexGrid.HexDirection
+RoguelikeToolkit.HexGrid.HexDirection.East = 0 -> RoguelikeToolkit.HexGrid.HexDirection
+RoguelikeToolkit.HexGrid.HexDirection.NorthEast = 1 -> RoguelikeToolkit.HexGrid.HexDirection
+RoguelikeToolkit.HexGrid.HexDirection.NorthWest = 2 -> RoguelikeToolkit.HexGrid.HexDirection
+RoguelikeToolkit.HexGrid.HexDirection.SouthEast = 5 -> RoguelikeToolkit.HexGrid.HexDirection
+RoguelikeToolkit.HexGrid.HexDirection.SouthWest = 4 -> RoguelikeToolkit.HexGrid.HexDirection
+RoguelikeToolkit.HexGrid.HexDirection.West = 3 -> RoguelikeToolkit.HexGrid.HexDirection
+RoguelikeToolkit.HexGrid.HexFieldOfView
+RoguelikeToolkit.HexGrid.HexGoalMap
+RoguelikeToolkit.HexGrid.HexGoalMap.AddGoal(RoguelikeToolkit.HexGrid.Hex hex, int value = 0) -> void
+RoguelikeToolkit.HexGrid.HexGoalMap.Area.get -> RoguelikeToolkit.HexGrid.HexArea
+RoguelikeToolkit.HexGrid.HexGoalMap.Clear() -> void
+RoguelikeToolkit.HexGrid.HexGoalMap.Compute<T>(in T cost) -> void
+RoguelikeToolkit.HexGrid.HexGoalMap.HexGoalMap(RoguelikeToolkit.HexGrid.HexArea area) -> void
+RoguelikeToolkit.HexGrid.HexGoalMap.TryGetCost(RoguelikeToolkit.HexGrid.Hex from, out int totalCost) -> bool
+RoguelikeToolkit.HexGrid.HexGoalMap.TryGetNext(RoguelikeToolkit.HexGrid.Hex from, out RoguelikeToolkit.HexGrid.Hex next) -> bool
+RoguelikeToolkit.HexGrid.HexGrid<T>
+RoguelikeToolkit.HexGrid.HexGrid<T>.Area.get -> RoguelikeToolkit.HexGrid.HexArea
+RoguelikeToolkit.HexGrid.HexGrid<T>.Cells.get -> System.Span<T>
+RoguelikeToolkit.HexGrid.HexGrid<T>.HexGrid(RoguelikeToolkit.HexGrid.HexArea area) -> void
+RoguelikeToolkit.HexGrid.HexGrid<T>.this[RoguelikeToolkit.HexGrid.Hex hex].get -> T
+RoguelikeToolkit.HexGrid.HexPathfinder
+RoguelikeToolkit.HexGrid.HexPathfinder.Area.get -> RoguelikeToolkit.HexGrid.HexArea
+RoguelikeToolkit.HexGrid.HexPathfinder.HexPathfinder(RoguelikeToolkit.HexGrid.HexArea area) -> void
+RoguelikeToolkit.HexGrid.HexPathfinder.TryFindPath<T>(in T cost, RoguelikeToolkit.HexGrid.Hex start, RoguelikeToolkit.HexGrid.Hex goal, int minimumCost, System.Collections.Generic.List<RoguelikeToolkit.HexGrid.Hex>! path, out int totalCost) -> bool
+RoguelikeToolkit.HexGrid.HexVisibility
+RoguelikeToolkit.HexGrid.HexVisibility.Area.get -> RoguelikeToolkit.HexGrid.HexArea
+RoguelikeToolkit.HexGrid.HexVisibility.Clear() -> void
+RoguelikeToolkit.HexGrid.HexVisibility.HexVisibility(RoguelikeToolkit.HexGrid.HexArea area) -> void
+RoguelikeToolkit.HexGrid.HexVisibility.IsVisible(RoguelikeToolkit.HexGrid.Hex hex) -> bool
+RoguelikeToolkit.HexGrid.IHexCost
+RoguelikeToolkit.HexGrid.IHexCost.CostToEnter(RoguelikeToolkit.HexGrid.Hex hex) -> int
+RoguelikeToolkit.HexGrid.IHexOpacity
+RoguelikeToolkit.HexGrid.IHexOpacity.BlocksSight(RoguelikeToolkit.HexGrid.Hex hex) -> bool
+static RoguelikeToolkit.HexGrid.Hex.Distance(RoguelikeToolkit.HexGrid.Hex a, RoguelikeToolkit.HexGrid.Hex b) -> int
+static RoguelikeToolkit.HexGrid.Hex.operator !=(RoguelikeToolkit.HexGrid.Hex left, RoguelikeToolkit.HexGrid.Hex right) -> bool
+static RoguelikeToolkit.HexGrid.Hex.operator +(RoguelikeToolkit.HexGrid.Hex left, RoguelikeToolkit.HexGrid.Hex right) -> RoguelikeToolkit.HexGrid.Hex
+static RoguelikeToolkit.HexGrid.Hex.operator -(RoguelikeToolkit.HexGrid.Hex left, RoguelikeToolkit.HexGrid.Hex right) -> RoguelikeToolkit.HexGrid.Hex
+static RoguelikeToolkit.HexGrid.Hex.operator ==(RoguelikeToolkit.HexGrid.Hex left, RoguelikeToolkit.HexGrid.Hex right) -> bool
+static RoguelikeToolkit.HexGrid.HexArea.operator !=(RoguelikeToolkit.HexGrid.HexArea left, RoguelikeToolkit.HexGrid.HexArea right) -> bool
+static RoguelikeToolkit.HexGrid.HexArea.operator ==(RoguelikeToolkit.HexGrid.HexArea left, RoguelikeToolkit.HexGrid.HexArea right) -> bool
+static RoguelikeToolkit.HexGrid.HexFieldOfView.Compute<T>(in T map, RoguelikeToolkit.HexGrid.Hex origin, int radius, RoguelikeToolkit.HexGrid.HexVisibility! result) -> void

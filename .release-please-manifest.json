@@ -1,5 +1,6 @@
 {
   "src/RoguelikeToolkit.EventAggregator": "0.4.0",
   "src/RoguelikeToolkit.StateMachine": "0.5.0",
-  "src/RoguelikeToolkit.Determinism": "0.1.0"
+  "src/RoguelikeToolkit.Determinism": "0.1.0",
+  "src/RoguelikeToolkit.HexGrid": "0.0.0"
 }
