@@ -1,7 +1,7 @@
 {
   "name": "com.rogueliketoolkit.dungeon-generation",
   "displayName": "RoguelikeToolkit DungeonGeneration",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "unity": "2021.2",
   "dependencies": {
     "com.rogueliketoolkit.determinism": "0.1.0",
