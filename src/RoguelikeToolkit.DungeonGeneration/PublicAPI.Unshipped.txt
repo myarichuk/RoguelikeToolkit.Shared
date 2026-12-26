@@ -1,0 +1,28 @@
+#nullable enable
+RoguelikeToolkit.DungeonGeneration.DungeonCell
+RoguelikeToolkit.DungeonGeneration.DungeonCell.Door = 2 -> RoguelikeToolkit.DungeonGeneration.DungeonCell
+RoguelikeToolkit.DungeonGeneration.DungeonCell.Floor = 1 -> RoguelikeToolkit.DungeonGeneration.DungeonCell
+RoguelikeToolkit.DungeonGeneration.DungeonCell.Wall = 0 -> RoguelikeToolkit.DungeonGeneration.DungeonCell
+RoguelikeToolkit.DungeonGeneration.DungeonLayout
+RoguelikeToolkit.DungeonGeneration.DungeonLayout.Cells.get -> RoguelikeToolkit.HexGrid.HexGrid<RoguelikeToolkit.DungeonGeneration.DungeonCell>!
+RoguelikeToolkit.DungeonGeneration.DungeonLayout.Entrance.get -> RoguelikeToolkit.HexGrid.Hex
+RoguelikeToolkit.DungeonGeneration.DungeonLayout.Exit.get -> RoguelikeToolkit.HexGrid.Hex
+RoguelikeToolkit.DungeonGeneration.DungeonLayout.Rooms.get -> System.Collections.Generic.IReadOnlyList<RoguelikeToolkit.DungeonGeneration.DungeonRoom>!
+RoguelikeToolkit.DungeonGeneration.DungeonRoom
+RoguelikeToolkit.DungeonGeneration.DungeonRoom.Center.get -> RoguelikeToolkit.HexGrid.Hex
+RoguelikeToolkit.DungeonGeneration.DungeonRoom.Contains(RoguelikeToolkit.HexGrid.Hex hex) -> bool
+RoguelikeToolkit.DungeonGeneration.DungeonRoom.DungeonRoom() -> void
+RoguelikeToolkit.DungeonGeneration.DungeonRoom.DungeonRoom(RoguelikeToolkit.HexGrid.Hex center, int radius) -> void
+RoguelikeToolkit.DungeonGeneration.DungeonRoom.Radius.get -> int
+RoguelikeToolkit.DungeonGeneration.RoomsAndCorridors
+RoguelikeToolkit.DungeonGeneration.RoomsAndCorridorsOptions
+RoguelikeToolkit.DungeonGeneration.RoomsAndCorridorsOptions.LoopChance.get -> double
+RoguelikeToolkit.DungeonGeneration.RoomsAndCorridorsOptions.LoopChance.set -> void
+RoguelikeToolkit.DungeonGeneration.RoomsAndCorridorsOptions.MaxRoomRadius.get -> int
+RoguelikeToolkit.DungeonGeneration.RoomsAndCorridorsOptions.MaxRoomRadius.set -> void
+RoguelikeToolkit.DungeonGeneration.RoomsAndCorridorsOptions.MinRoomRadius.get -> int
+RoguelikeToolkit.DungeonGeneration.RoomsAndCorridorsOptions.MinRoomRadius.set -> void
+RoguelikeToolkit.DungeonGeneration.RoomsAndCorridorsOptions.RoomCount.get -> int
+RoguelikeToolkit.DungeonGeneration.RoomsAndCorridorsOptions.RoomCount.set -> void
+RoguelikeToolkit.DungeonGeneration.RoomsAndCorridorsOptions.RoomsAndCorridorsOptions() -> void
+static RoguelikeToolkit.DungeonGeneration.RoomsAndCorridors.Generate(RoguelikeToolkit.HexGrid.HexArea area, RoguelikeToolkit.DungeonGeneration.RoomsAndCorridorsOptions! options, RoguelikeToolkit.Determinism.DeterministicRandom! random) -> RoguelikeToolkit.DungeonGeneration.DungeonLayout!

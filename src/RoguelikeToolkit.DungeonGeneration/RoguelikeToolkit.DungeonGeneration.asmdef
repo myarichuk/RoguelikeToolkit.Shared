@@ -1,0 +1,7 @@
+{
+  "name": "RoguelikeToolkit.DungeonGeneration",
+  "references": [
+    "RoguelikeToolkit.Determinism",
+    "RoguelikeToolkit.HexGrid"
+  ]
+}

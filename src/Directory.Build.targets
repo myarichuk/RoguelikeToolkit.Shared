@@ -1,0 +1,14 @@
+<Project>
+  <!-- A package that uses another package of this repo references its project, with the lowest version that has what it needs:
+         <ProjectReference Include="..\RoguelikeToolkit.HexGrid\RoguelikeToolkit.HexGrid.csproj" MinimumVersion="0.1.0" />
+       That version goes into the NuGet package. Left alone, NuGet asks MinVer, which counts every commit in the repo since that
+       other package's last tag and so answers with a prerelease that was never published.
+       eng/packages.py check keeps it equal to "dependencies" in package.json, which Unity reads. -->
+  <Target Name="UseMinimumVersionsOfProjectReferences" AfterTargets="_GetProjectReferenceVersions" Condition="'@(ProjectReference)' != ''">
+    <Error Condition="'%(ProjectReference.MinimumVersion)' == ''" Text="%(ProjectReference.Identity) needs a MinimumVersion; see src/Directory.Build.targets." />
+    <ItemGroup>
+      <_ProjectReferencesWithVersions Remove="@(_ProjectReferencesWithVersions)" />
+      <_ProjectReferencesWithVersions Include="@(ProjectReference->'%(FullPath)')" ProjectVersion="%(ProjectReference.MinimumVersion)" />
+    </ItemGroup>
+  </Target>
+</Project>
