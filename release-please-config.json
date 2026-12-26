@@ -20,6 +20,11 @@
       "release-type": "node",
       "component": "hex-grid",
       "initial-version": "0.1.0"
+    },
+    "src/RoguelikeToolkit.DungeonGeneration": {
+      "release-type": "node",
+      "component": "dungeon-generation",
+      "initial-version": "0.1.0"
     }
   }
 }

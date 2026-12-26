@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>RoguelikeToolkit.DungeonGeneration</PackageId>
+    <!-- Independent per-package versions: release-please tags look like dungeon-generation-v1.2.3. -->
+    <MinVerTagPrefix>dungeon-generation-v</MinVerTagPrefix>
+    <Description>Seeded dungeon generator for hex maps: hexagonal rooms, corridors, doors, an entrance and an exit, with every room reachable. No engine dependency.</Description>
+    <PackageTags>dungeon;generator;procedural;hex;hexagon;roguelike;unity;godot;netstandard</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="RoguelikeToolkit.DungeonGeneration.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\RoguelikeToolkit.Determinism\RoguelikeToolkit.Determinism.csproj" MinimumVersion="0.1.0" />
+    <ProjectReference Include="..\RoguelikeToolkit.HexGrid\RoguelikeToolkit.HexGrid.csproj" MinimumVersion="0.1.0" />
+  </ItemGroup>
+
+</Project>

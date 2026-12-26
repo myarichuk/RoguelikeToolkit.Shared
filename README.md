@@ -6,17 +6,19 @@
 Small .NET building blocks for roguelike (and other) games. Apache-2.0.
 
 - `RoguelikeToolkit.EventAggregator` — synchronous in-process pub/sub (`EventAggregator`). Thread-safe; publishing allocates nothing.
+- `RoguelikeToolkit.DungeonGeneration` — seeded dungeons of hexagonal rooms, corridors and doors, with every room reachable. Uses `HexGrid` and `Determinism`.
 - `RoguelikeToolkit.Determinism` — building blocks for replayable simulations: a seeded snapshot-able RNG whose `Derive` streams don't depend on how far the parent advanced, and a thread-safe sequenced queue with a single-thread drain.
 - `RoguelikeToolkit.HexGrid` — hex coordinates, rectangular map storage, symmetric field of view, A* and goal maps for turn-based games. Knows nothing about any engine.
 - `RoguelikeToolkit.StateMachine` — FSM with shared context, ordered guarded branches, entry/exit actions. Thread-safe; `Post` from any thread and `Pump` on yours (e.g. Unity's main thread) without the machine knowing about Unity.
 
-All target `netstandard2.1` (Unity 2021.2+) with zero dependencies. Language is capped at C# 9 in `src/` so the shipped DLLs stay runnable on older Unity runtimes. Tests are xUnit under `tests/`.
+All target `netstandard2.1` (Unity 2021.2+) and depend on nothing outside this repo. Language is capped at C# 9 in `src/` so the shipped DLLs stay runnable on older Unity runtimes. Tests are xUnit under `tests/`.
 
 ## Use
 
 Unity (UPM), via git URL for now. **Experimental:** the packages ship no `.meta` files yet, which Unity may need to import them from an immutable package folder, so this path is unverified:
 
 - `https://github.com/myarichuk/RoguelikeToolkit.Shared.git?path=/src/RoguelikeToolkit.Determinism`
+- `https://github.com/myarichuk/RoguelikeToolkit.Shared.git?path=/src/RoguelikeToolkit.DungeonGeneration` (add `Determinism` and `HexGrid` too: Unity does not fetch dependencies of a git package from git)
 - `https://github.com/myarichuk/RoguelikeToolkit.Shared.git?path=/src/RoguelikeToolkit.EventAggregator`
 - `https://github.com/myarichuk/RoguelikeToolkit.Shared.git?path=/src/RoguelikeToolkit.HexGrid`
 - `https://github.com/myarichuk/RoguelikeToolkit.Shared.git?path=/src/RoguelikeToolkit.StateMachine`
@@ -51,6 +53,10 @@ Create `src/RoguelikeToolkit.<Name>/` with a `package.json` (name `com.roguelike
 `python3 eng/packages.py check`. It lists everything else that needs an entry: csproj (`PackageId`, `MinVerTagPrefix`), asmdef,
 README, API files, `.npmignore`, solution, release-please config and manifest, and the tests project. CI and the publish workflow
 discover the package from the folder, so they need no edit.
+
+To use another package of this repo, add a `ProjectReference` with a `MinimumVersion`, the lowest released version that has what
+you need. Raise it when you start using something newer. Repeat it in `package.json` under `dependencies` and in the asmdef under
+`references` (the check compares all three), and add the reference to `eng/UnityCompat/UnityCompat.csproj`.
 
 ## Releases
 

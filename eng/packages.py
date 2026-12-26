@@ -189,6 +189,16 @@ def cmd_check(_args):
             err(f"{d}/package.json: license must be Apache-2.0")
         if "unity" not in j:
             err(f"{d}/package.json: missing 'unity' minimum version")
+        # A dependency on another package of this repo is declared three times: for .NET, for NuGet and Unity, and for Unity's
+        # compiler. The versions are minimums, so they may stay behind the other package's current version.
+        references = dict(re.findall(r'<ProjectReference Include="[^"]*?([\w.]+)\.csproj" MinimumVersion="([^"]+)"', csproj))
+        if len(references) != csproj.count("<ProjectReference"):
+            err(f"{p['csproj']}: every ProjectReference needs a MinimumVersion")
+        wanted = {q["name"]: references[Path(q["dir"]).name] for q in pkgs if Path(q["dir"]).name in references}
+        if j.get("dependencies", {}) != wanted:
+            err(f"{d}/package.json: dependencies must be {json.dumps(wanted)}, as in the csproj")
+        if asmdef.exists() and sorted(json.loads(asmdef.read_text()).get("references", [])) != sorted(references):
+            err(f"{asmdef.relative_to(ROOT)}: references must be {json.dumps(sorted(references))}, as in the csproj")
         if config.get("packages", {}).get(d, {}).get("component") != c:
             err(f"release-please-config.json: packages['{d}'] needs component '{c}'")
         if manifest.get(d) != j.get("version"):
@@ -260,6 +270,11 @@ def cmd_pack_check(args):
             for need in (f"lib/netstandard2.1/{stem}.dll", f"lib/netstandard2.1/{stem}.xml", "README.md"):
                 if need not in names:
                     errors.append(f"{found[0].name}: missing {need}")
+            nuspec = zipfile.ZipFile(found[0]).read(f"{stem}.nuspec").decode()
+            for name, version in p["json"].get("dependencies", {}).items():
+                other = next(Path(q["dir"]).name for q in packages() if q["name"] == name)
+                if f'id="{other}" version="{version}"' not in nuspec:
+                    errors.append(f"{found[0].name}: must depend on {other} {version}")
             leaked = [n for n in names if n.endswith("PublicAPI.Shipped.txt") or n.endswith(".cs")]
             if leaked:
                 errors.append(f"{found[0].name}: unexpected files {leaked}")

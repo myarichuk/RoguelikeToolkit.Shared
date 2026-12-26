@@ -73,6 +73,7 @@ jobs:
       - name: Generate coverage report
         run: >
           dotnet reportgenerator -reports:"TestResults/**/coverage.cobertura.xml"
+          -assemblyfilters:"+RoguelikeToolkit.${{ matrix.title }}"
           -targetdir:coveragereport -reporttypes:"MarkdownSummaryGithub;Cobertura;Html"
 
       - name: Publish coverage summary

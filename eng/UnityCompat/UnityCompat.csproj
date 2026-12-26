@@ -17,4 +17,9 @@
   <ItemGroup>
     <Compile Include="$(PackageDir)/**/*.cs" Exclude="$(PackageDir)/obj/**;$(PackageDir)/bin/**" />
   </ItemGroup>
+  <!-- Packages that use other packages of this repo. Unity compiles those as assemblies of their own. -->
+  <ItemGroup Condition="$(PackageDir.TrimEnd('/').EndsWith('RoguelikeToolkit.DungeonGeneration'))">
+    <ProjectReference Include="../../src/RoguelikeToolkit.Determinism/RoguelikeToolkit.Determinism.csproj" />
+    <ProjectReference Include="../../src/RoguelikeToolkit.HexGrid/RoguelikeToolkit.HexGrid.csproj" />
+  </ItemGroup>
 </Project>
