@@ -15,6 +15,11 @@
       "release-type": "node",
       "component": "determinism",
       "initial-version": "0.1.0"
+    },
+    "src/RoguelikeToolkit.HexGrid": {
+      "release-type": "node",
+      "component": "hex-grid",
+      "initial-version": "0.1.0"
     }
   }
 }

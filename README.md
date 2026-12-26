@@ -7,6 +7,7 @@ Small .NET building blocks for roguelike (and other) games. Apache-2.0.
 
 - `RoguelikeToolkit.EventAggregator` — synchronous in-process pub/sub (`EventAggregator`). Thread-safe; publishing allocates nothing.
 - `RoguelikeToolkit.Determinism` — building blocks for replayable simulations: a seeded snapshot-able RNG whose `Derive` streams don't depend on how far the parent advanced, and a thread-safe sequenced queue with a single-thread drain.
+- `RoguelikeToolkit.HexGrid` — hex coordinates, rectangular map storage and symmetric field of view for turn-based maps. Knows nothing about any engine.
 - `RoguelikeToolkit.StateMachine` — FSM with shared context, ordered guarded branches, entry/exit actions. Thread-safe; `Post` from any thread and `Pump` on yours (e.g. Unity's main thread) without the machine knowing about Unity.
 
 All target `netstandard2.1` (Unity 2021.2+) with zero dependencies. Language is capped at C# 9 in `src/` so the shipped DLLs stay runnable on older Unity runtimes. Tests are xUnit under `tests/`.
@@ -17,6 +18,7 @@ Unity (UPM), via git URL for now. **Experimental:** the packages ship no `.meta`
 
 - `https://github.com/myarichuk/RoguelikeToolkit.Shared.git?path=/src/RoguelikeToolkit.Determinism`
 - `https://github.com/myarichuk/RoguelikeToolkit.Shared.git?path=/src/RoguelikeToolkit.EventAggregator`
+- `https://github.com/myarichuk/RoguelikeToolkit.Shared.git?path=/src/RoguelikeToolkit.HexGrid`
 - `https://github.com/myarichuk/RoguelikeToolkit.Shared.git?path=/src/RoguelikeToolkit.StateMachine`
 
 (OpenUPM takes over once the packages are registered there. For plain .NET, grab them from NuGet.)
