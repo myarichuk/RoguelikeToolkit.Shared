@@ -60,15 +60,14 @@ namespace RoguelikeToolkit.HexGrid
             in T map, in Sector sector, int radius, HexVisibility result, int firstRow, Slope start, Slope end)
             where T : struct, IHexOpacity
         {
+            // start < end always holds: both are only ever moved to column edges strictly inside the current view. A view with
+            // some width touches at least one column of every row, so the inner loop always runs.
+            //
             // Written as "row - 1 < radius" so that a radius of int.MaxValue cannot overflow the counter.
             for (var row = firstRow; row - 1 < radius; row++)
             {
                 var first = start.FirstColumn(row);
                 var last = end.LastColumn(row);
-                if (first > last)
-                {
-                    return;
-                }
 
                 var hasPrevious = false;
                 var previousBlocks = false;
