@@ -1,7 +1,7 @@
 {
   "name": "com.rogueliketoolkit.hex-grid",
   "displayName": "RoguelikeToolkit HexGrid",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "unity": "2021.2",
   "description": "Hex grid building blocks for turn-based games: axial coordinates, rectangular map storage, symmetric field of view and pathfinding.",
   "license": "Apache-2.0",
