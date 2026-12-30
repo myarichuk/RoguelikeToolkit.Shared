@@ -25,6 +25,10 @@ Unity (UPM), via git URL for now. **Experimental:** the packages ship no `.meta`
 
 (OpenUPM takes over once the packages are registered there. For plain .NET, grab them from NuGet.)
 
+## Sample
+
+[`samples/GodotDungeon`](samples/GodotDungeon) is a small Godot 4.8 project: walk through generated hex dungeons with field of view and click-to-travel.
+
 ## Build
 
 Needs the [.NET 10 SDK](https://dotnet.microsoft.com/download):

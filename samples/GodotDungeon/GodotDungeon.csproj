@@ -1,0 +1,15 @@
+<Project Sdk="Godot.NET.Sdk/4.8.0">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <!-- The Godot SDK brings its own package versions. -->
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+
+  <!-- In a game of your own, use the NuGet packages instead: RoguelikeToolkit.DungeonGeneration brings the other two along. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\RoguelikeToolkit.DungeonGeneration\RoguelikeToolkit.DungeonGeneration.csproj" />
+  </ItemGroup>
+
+</Project>
