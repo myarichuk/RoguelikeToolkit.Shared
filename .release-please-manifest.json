@@ -3,5 +3,7 @@
   "src/RoguelikeToolkit.StateMachine": "0.5.0",
   "src/RoguelikeToolkit.Determinism": "0.1.0",
   "src/RoguelikeToolkit.HexGrid": "0.1.0",
-  "src/RoguelikeToolkit.DungeonGeneration": "0.1.0"
+  "src/RoguelikeToolkit.DungeonGeneration": "0.1.0",
+  "src/RoguelikeToolkit.Turns": "0.0.0",
+  "src/RoguelikeToolkit.Actions": "0.0.0"
 }

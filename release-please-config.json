@@ -25,6 +25,16 @@
       "release-type": "node",
       "component": "dungeon-generation",
       "initial-version": "0.1.0"
+    },
+    "src/RoguelikeToolkit.Turns": {
+      "release-type": "node",
+      "component": "turns",
+      "initial-version": "0.1.0"
+    },
+    "src/RoguelikeToolkit.Actions": {
+      "release-type": "node",
+      "component": "actions",
+      "initial-version": "0.1.0"
     }
   }
 }

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>RoguelikeToolkit.Actions</PackageId>
+    <!-- Independent per-package versions: release-please tags look like actions-v1.2.3. -->
+    <MinVerTagPrefix>actions-v</MinVerTagPrefix>
+    <Description>Building blocks for the rules of turn-based games: actions, damage and stat modifiers, status effects and inventories. Deterministic, saveable, no engine dependency.</Description>
+    <PackageTags>turn-based;actions;effects;status-effects;modifiers;damage;inventory;roguelike;unity;godot;netstandard</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="RoguelikeToolkit.Actions.Tests" />
+  </ItemGroup>
+
+</Project>

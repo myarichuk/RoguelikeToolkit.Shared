@@ -1,0 +1,24 @@
+{
+  "name": "com.rogueliketoolkit.turns",
+  "displayName": "RoguelikeToolkit Turns",
+  "version": "0.0.0",
+  "unity": "2021.2",
+  "description": "Turn scheduler for turn-based games: decides who acts next when actions take different amounts of time.",
+  "license": "Apache-2.0",
+  "licensesUrl": "https://github.com/myarichuk/RoguelikeToolkit.Shared/blob/master/LICENSE",
+  "documentationUrl": "https://github.com/myarichuk/RoguelikeToolkit.Shared/tree/master/src/RoguelikeToolkit.Turns#readme",
+  "changelogUrl": "https://github.com/myarichuk/RoguelikeToolkit.Shared/blob/master/src/RoguelikeToolkit.Turns/CHANGELOG.md",
+  "author": {
+    "name": "RoguelikeToolkit Contributors"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/myarichuk/RoguelikeToolkit.Shared.git"
+  },
+  "keywords": [
+    "turn-based",
+    "scheduler",
+    "initiative",
+    "roguelike"
+  ]
+}

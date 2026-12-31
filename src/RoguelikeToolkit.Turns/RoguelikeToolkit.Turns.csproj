@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PackageId>RoguelikeToolkit.Turns</PackageId>
+    <!-- Independent per-package versions: release-please tags look like turns-v1.2.3. -->
+    <MinVerTagPrefix>turns-v</MinVerTagPrefix>
+    <Description>Turn scheduler for turn-based games: decides who acts next when actions take different amounts of time. Deterministic, snapshot-able, no engine dependency.</Description>
+    <PackageTags>turn-based;turns;scheduler;initiative;speed;deterministic;roguelike;unity;godot;netstandard</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="RoguelikeToolkit.Turns.Tests" />
+  </ItemGroup>
+
+</Project>

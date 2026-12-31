@@ -1,0 +1,24 @@
+{
+  "name": "com.rogueliketoolkit.actions",
+  "displayName": "RoguelikeToolkit Actions",
+  "version": "0.0.0",
+  "unity": "2021.2",
+  "description": "Building blocks for the rules of turn-based games: actions, damage and stat modifiers, status effects and inventories.",
+  "license": "Apache-2.0",
+  "licensesUrl": "https://github.com/myarichuk/RoguelikeToolkit.Shared/blob/master/LICENSE",
+  "documentationUrl": "https://github.com/myarichuk/RoguelikeToolkit.Shared/tree/master/src/RoguelikeToolkit.Actions#readme",
+  "changelogUrl": "https://github.com/myarichuk/RoguelikeToolkit.Shared/blob/master/src/RoguelikeToolkit.Actions/CHANGELOG.md",
+  "author": {
+    "name": "RoguelikeToolkit Contributors"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/myarichuk/RoguelikeToolkit.Shared.git"
+  },
+  "keywords": [
+    "turn-based",
+    "status-effects",
+    "inventory",
+    "roguelike"
+  ]
+}

@@ -1,0 +1,21 @@
+#nullable enable
+RoguelikeToolkit.Turns.ScheduledTurn<TActor>
+RoguelikeToolkit.Turns.ScheduledTurn<TActor>.Actor.get -> TActor
+RoguelikeToolkit.Turns.ScheduledTurn<TActor>.ScheduledTurn() -> void
+RoguelikeToolkit.Turns.ScheduledTurn<TActor>.ScheduledTurn(TActor actor, long time) -> void
+RoguelikeToolkit.Turns.ScheduledTurn<TActor>.Time.get -> long
+RoguelikeToolkit.Turns.TurnQueue<TActor>
+RoguelikeToolkit.Turns.TurnQueue<TActor>.Capture() -> RoguelikeToolkit.Turns.TurnQueueSnapshot<TActor>
+RoguelikeToolkit.Turns.TurnQueue<TActor>.Clear() -> void
+RoguelikeToolkit.Turns.TurnQueue<TActor>.Count.get -> int
+RoguelikeToolkit.Turns.TurnQueue<TActor>.Now.get -> long
+RoguelikeToolkit.Turns.TurnQueue<TActor>.Remove(TActor actor) -> bool
+RoguelikeToolkit.Turns.TurnQueue<TActor>.Restore(RoguelikeToolkit.Turns.TurnQueueSnapshot<TActor> snapshot) -> void
+RoguelikeToolkit.Turns.TurnQueue<TActor>.Schedule(TActor actor, long delay) -> void
+RoguelikeToolkit.Turns.TurnQueue<TActor>.TryStartTurn(out TActor actor) -> bool
+RoguelikeToolkit.Turns.TurnQueue<TActor>.TurnQueue() -> void
+RoguelikeToolkit.Turns.TurnQueueSnapshot<TActor>
+RoguelikeToolkit.Turns.TurnQueueSnapshot<TActor>.Now.get -> long
+RoguelikeToolkit.Turns.TurnQueueSnapshot<TActor>.TurnQueueSnapshot() -> void
+RoguelikeToolkit.Turns.TurnQueueSnapshot<TActor>.TurnQueueSnapshot(long now, System.Collections.Generic.IReadOnlyList<RoguelikeToolkit.Turns.ScheduledTurn<TActor>>! turns) -> void
+RoguelikeToolkit.Turns.TurnQueueSnapshot<TActor>.Turns.get -> System.Collections.Generic.IReadOnlyList<RoguelikeToolkit.Turns.ScheduledTurn<TActor>>!

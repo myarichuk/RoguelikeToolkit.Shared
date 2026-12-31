@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Godot;
 using RoguelikeToolkit.HexGrid;
 
@@ -19,9 +20,19 @@ public partial class Main : Node2D
         [Key.C] = HexDirection.SouthEast,
     };
 
+    private static readonly Dictionary<Item, Color> ItemColors = new()
+    {
+        [Item.HealingPotion] = Colors.HotPink,
+        [Item.HastePotion] = Colors.DeepSkyBlue,
+        [Item.Sword] = Colors.White,
+        [Item.Armor] = Colors.Orange,
+    };
+
     private readonly List<Hex> _path = [];
     private DungeonGame _game = null!;
     private TileMapLayer _map = null!;
+    private Node2D _items = null!;
+    private Node2D _goblins = null!;
     private Node2D _player = null!;
     private Label _status = null!;
     private int _shownDepth;
@@ -35,22 +46,38 @@ public partial class Main : Node2D
     public override void _Ready()
     {
         _map = GetNode<TileMapLayer>("Map");
+        _items = GetNode<Node2D>("Items");
+        _goblins = GetNode<Node2D>("Goblins");
         _player = GetNode<Node2D>("Player");
         _status = GetNode<Label>("Hud/Status");
         _map.TileSet = HexTiles.Create();
-        _game = new DungeonGame(Seed);
-        ShowGame();
+        StartGame();
     }
 
     public override void _UnhandledInput(InputEvent @event)
     {
         // Physical keys, so that the six keys lie around each other on every keyboard layout.
-        if (@event is InputEventKey { Pressed: true } key && Keys.TryGetValue(key.PhysicalKeycode, out var direction))
+        if (@event is InputEventKey { Pressed: true } key)
         {
             _path.Clear();
-            if (_game.TryStep(direction))
+            if (Keys.TryGetValue(key.PhysicalKeycode, out var direction))
             {
+                _game.TryAct(new Walk(_game.Player, _game.Player.Position.Neighbor(direction)));
                 ShowGame();
+            }
+            else if (key.PhysicalKeycode == Key.S)
+            {
+                _game.TryAct(new Wait(_game.Player));
+                ShowGame();
+            }
+            else if (key.PhysicalKeycode is >= Key.Key1 and <= Key.Key9)
+            {
+                _game.TryAct(new UseItem(_game.Player, (int)(key.PhysicalKeycode - Key.Key1)));
+                ShowGame();
+            }
+            else if (key.PhysicalKeycode == Key.R && _game.IsOver)
+            {
+                StartGame();
             }
         }
         else if (@event is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left })
@@ -71,7 +98,20 @@ public partial class Main : Node2D
         }
 
         _untilNextStep = SecondsPerStep;
-        _game.TryStepTo(_path[_nextStep++]);
+        _game.TryAct(new Walk(_game.Player, _path[_nextStep++]));
+        if (_game.Goblins.Any(goblin => _game.IsVisible(goblin.Position)))
+        {
+            // With a goblin in sight, every step should be a decision.
+            _path.Clear();
+        }
+
+        ShowGame();
+    }
+
+    private void StartGame()
+    {
+        _game = new DungeonGame(Seed);
+        _shownDepth = 0;
         ShowGame();
     }
 
@@ -85,6 +125,35 @@ public partial class Main : Node2D
             _map.Clear();
         }
 
+        ShowMap();
+        ShowItems();
+        ShowGoblins();
+
+        _player.Position = _map.MapToLocal(ToTile(_game.Player.Position));
+        if (isNewLevel)
+        {
+            GetNode<Camera2D>("Player/Camera").ResetSmoothing();
+        }
+
+        _status.Text = _game.IsOver
+            ? $"You died on level {_game.Depth}. R: try again\n{DescribeMessages()}"
+            : $"Depth {_game.Depth}    Health {_game.Player.Health}    {DescribeStatuses()}\n"
+                + $"{DescribeBag()}\n"
+                + "Q E A D Z C: walk or attack    S: wait    Click: travel    Find the blue stairs\n\n"
+                + DescribeMessages();
+    }
+
+    private string DescribeStatuses() => string.Join(
+        "    ", _game.Player.Statuses.Active.Select(status => $"{status.Status} ({status.EndsAt - _game.Now})"));
+
+    private string DescribeBag() => _game.Bag.Stacks.Count == 0
+        ? "Your bag is empty"
+        : string.Join("    ", _game.Bag.Stacks.Select((stack, slot) => $"{slot + 1}: {stack.Item.Name()} x{stack.Count}"));
+
+    private string DescribeMessages() => string.Join("\n", _game.Messages.TakeLast(5));
+
+    private void ShowMap()
+    {
         var area = _game.Cells.Area;
         for (var i = 0; i < area.Count; i++)
         {
@@ -95,14 +164,44 @@ public partial class Main : Node2D
                 _map.SetCell(ToTile(hex), HexTiles.SourceId, new Vector2I(kind, _game.IsVisible(hex) ? 0 : 1));
             }
         }
+    }
 
-        _player.Position = _map.MapToLocal(ToTile(_game.Player));
-        if (isNewLevel)
+    private void ShowItems()
+    {
+        var seen = _game.Items.Where(item => _game.IsExplored(item.Key));
+        ShowShapes(_items, [new(0, -6), new(6, 0), new(0, 6), new(-6, 0)], seen.Select(item => (item.Key, ItemColors[item.Value])));
+    }
+
+    private void ShowGoblins()
+    {
+        var visible = _game.Goblins.Where(goblin => _game.IsVisible(goblin.Position));
+        ShowShapes(
+            _goblins,
+            [new(0, -10), new(9, 7), new(-9, 7)],
+            visible.Select(goblin => (goblin.Position, goblin.IsPoisonous ? Colors.LimeGreen : Colors.DarkRed)));
+    }
+
+    // Reuses the nodes from last time, and hides the ones that are too many.
+    private void ShowShapes(Node2D parent, Vector2[] polygon, IEnumerable<(Hex Position, Color Color)> shapes)
+    {
+        var used = 0;
+        foreach (var (position, color) in shapes)
         {
-            GetNode<Camera2D>("Player/Camera").ResetSmoothing();
+            if (used == parent.GetChildCount())
+            {
+                parent.AddChild(new Polygon2D { Polygon = polygon });
+            }
+
+            var shape = parent.GetChild<Polygon2D>(used++);
+            shape.Visible = true;
+            shape.Color = color;
+            shape.Position = _map.MapToLocal(ToTile(position));
         }
 
-        _status.Text = $"Depth {_game.Depth}\nQ E A D Z C: walk    Click: travel    Find the blue stairs";
+        for (; used < parent.GetChildCount(); used++)
+        {
+            parent.GetChild<Polygon2D>(used).Visible = false;
+        }
     }
 
     private static Vector2I ToTile(Hex hex) => new(hex.Q, hex.R);

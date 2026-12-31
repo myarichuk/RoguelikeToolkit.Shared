@@ -1,0 +1,71 @@
+#nullable enable
+RoguelikeToolkit.Actions.ActionResult<TGame>
+RoguelikeToolkit.Actions.ActionResult<TGame>.ActionResult() -> void
+RoguelikeToolkit.Actions.ActionResult<TGame>.Alternative.get -> RoguelikeToolkit.Actions.IGameAction<TGame>?
+RoguelikeToolkit.Actions.ActionResult<TGame>.IsDone.get -> bool
+RoguelikeToolkit.Actions.ActionResult<TGame>.Reason.get -> string?
+RoguelikeToolkit.Actions.ActionResult<TGame>.Time.get -> long
+RoguelikeToolkit.Actions.ActiveStatus<TStatus>
+RoguelikeToolkit.Actions.ActiveStatus<TStatus>.ActiveStatus() -> void
+RoguelikeToolkit.Actions.ActiveStatus<TStatus>.ActiveStatus(TStatus status, int strength, long endsAt, long period, long nextTickAt) -> void
+RoguelikeToolkit.Actions.ActiveStatus<TStatus>.EndsAt.get -> long
+RoguelikeToolkit.Actions.ActiveStatus<TStatus>.NextTickAt.get -> long
+RoguelikeToolkit.Actions.ActiveStatus<TStatus>.Period.get -> long
+RoguelikeToolkit.Actions.ActiveStatus<TStatus>.Status.get -> TStatus
+RoguelikeToolkit.Actions.ActiveStatus<TStatus>.Strength.get -> int
+RoguelikeToolkit.Actions.GameActionExtensions
+RoguelikeToolkit.Actions.Gauge
+RoguelikeToolkit.Actions.Gauge.Current.get -> int
+RoguelikeToolkit.Actions.Gauge.Gauge(int current, int max) -> void
+RoguelikeToolkit.Actions.Gauge.Gauge(int max) -> void
+RoguelikeToolkit.Actions.Gauge.IsEmpty.get -> bool
+RoguelikeToolkit.Actions.Gauge.Max.get -> int
+RoguelikeToolkit.Actions.Gauge.Reduce(int amount) -> int
+RoguelikeToolkit.Actions.Gauge.Restore(int amount) -> int
+RoguelikeToolkit.Actions.Gauge.SetMax(int max) -> void
+RoguelikeToolkit.Actions.IGameAction<TGame>
+RoguelikeToolkit.Actions.IGameAction<TGame>.Perform(TGame game) -> RoguelikeToolkit.Actions.ActionResult<TGame>
+RoguelikeToolkit.Actions.Inventory<TItem>
+RoguelikeToolkit.Actions.Inventory<TItem>.Add(TItem item, int count = 1, int maxStack = 1) -> int
+RoguelikeToolkit.Actions.Inventory<TItem>.CountOf(TItem item) -> int
+RoguelikeToolkit.Actions.Inventory<TItem>.Inventory(int slots) -> void
+RoguelikeToolkit.Actions.Inventory<TItem>.Restore(System.Collections.Generic.IEnumerable<RoguelikeToolkit.Actions.ItemStack<TItem>>! stacks) -> void
+RoguelikeToolkit.Actions.Inventory<TItem>.Slots.get -> int
+RoguelikeToolkit.Actions.Inventory<TItem>.Stacks.get -> System.Collections.Generic.IReadOnlyList<RoguelikeToolkit.Actions.ItemStack<TItem>>!
+RoguelikeToolkit.Actions.Inventory<TItem>.TryRemove(TItem item, int count = 1) -> bool
+RoguelikeToolkit.Actions.ItemStack<TItem>
+RoguelikeToolkit.Actions.ItemStack<TItem>.Count.get -> int
+RoguelikeToolkit.Actions.ItemStack<TItem>.Item.get -> TItem
+RoguelikeToolkit.Actions.ItemStack<TItem>.ItemStack() -> void
+RoguelikeToolkit.Actions.ItemStack<TItem>.ItemStack(TItem item, int count) -> void
+RoguelikeToolkit.Actions.ModifierSet<TStat, TSource>
+RoguelikeToolkit.Actions.ModifierSet<TStat, TSource>.Apply(TStat stat, int value) -> int
+RoguelikeToolkit.Actions.ModifierSet<TStat, TSource>.Count.get -> int
+RoguelikeToolkit.Actions.ModifierSet<TStat, TSource>.ModifierSet() -> void
+RoguelikeToolkit.Actions.ModifierSet<TStat, TSource>.Remove(TSource source) -> bool
+RoguelikeToolkit.Actions.ModifierSet<TStat, TSource>.Set(TStat stat, TSource source, int add = 0, int percent = 0) -> void
+RoguelikeToolkit.Actions.StatusEvent<TStatus>
+RoguelikeToolkit.Actions.StatusEvent<TStatus>.HasEnded.get -> bool
+RoguelikeToolkit.Actions.StatusEvent<TStatus>.Status.get -> TStatus
+RoguelikeToolkit.Actions.StatusEvent<TStatus>.StatusEvent() -> void
+RoguelikeToolkit.Actions.StatusEvent<TStatus>.Strength.get -> int
+RoguelikeToolkit.Actions.StatusEvent<TStatus>.Time.get -> long
+RoguelikeToolkit.Actions.StatusSet<TStatus>
+RoguelikeToolkit.Actions.StatusSet<TStatus>.Active.get -> System.Collections.Generic.IReadOnlyList<RoguelikeToolkit.Actions.ActiveStatus<TStatus>>!
+RoguelikeToolkit.Actions.StatusSet<TStatus>.Apply(TStatus status, long now, long duration, long period = 0, int strength = 1, RoguelikeToolkit.Actions.StatusStacking stacking = RoguelikeToolkit.Actions.StatusStacking.KeepBest) -> void
+RoguelikeToolkit.Actions.StatusSet<TStatus>.Clear() -> void
+RoguelikeToolkit.Actions.StatusSet<TStatus>.Has(TStatus status) -> bool
+RoguelikeToolkit.Actions.StatusSet<TStatus>.Remove(TStatus status) -> bool
+RoguelikeToolkit.Actions.StatusSet<TStatus>.Restore(System.Collections.Generic.IEnumerable<RoguelikeToolkit.Actions.ActiveStatus<TStatus>>! statuses) -> void
+RoguelikeToolkit.Actions.StatusSet<TStatus>.StatusSet() -> void
+RoguelikeToolkit.Actions.StatusSet<TStatus>.TryAdvance(long now, out RoguelikeToolkit.Actions.StatusEvent<TStatus> happened) -> bool
+RoguelikeToolkit.Actions.StatusStacking
+RoguelikeToolkit.Actions.StatusStacking.AddStrength = 2 -> RoguelikeToolkit.Actions.StatusStacking
+RoguelikeToolkit.Actions.StatusStacking.AddTime = 1 -> RoguelikeToolkit.Actions.StatusStacking
+RoguelikeToolkit.Actions.StatusStacking.KeepBest = 0 -> RoguelikeToolkit.Actions.StatusStacking
+const RoguelikeToolkit.Actions.StatusSet<TStatus>.Never = 9223372036854775807 -> long
+override RoguelikeToolkit.Actions.Gauge.ToString() -> string!
+static RoguelikeToolkit.Actions.ActionResult<TGame>.Done(long time) -> RoguelikeToolkit.Actions.ActionResult<TGame>
+static RoguelikeToolkit.Actions.ActionResult<TGame>.Impossible(string? reason = null) -> RoguelikeToolkit.Actions.ActionResult<TGame>
+static RoguelikeToolkit.Actions.ActionResult<TGame>.Instead(RoguelikeToolkit.Actions.IGameAction<TGame>! alternative) -> RoguelikeToolkit.Actions.ActionResult<TGame>
+static RoguelikeToolkit.Actions.GameActionExtensions.Run<TGame>(this RoguelikeToolkit.Actions.IGameAction<TGame>! action, TGame game) -> RoguelikeToolkit.Actions.ActionResult<TGame>
