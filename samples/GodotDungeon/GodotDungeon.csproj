@@ -7,9 +7,11 @@
     <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
   </PropertyGroup>
 
-  <!-- In a game of your own, use the NuGet packages instead: RoguelikeToolkit.DungeonGeneration brings the other two along. -->
+  <!-- In a game of your own, use the NuGet packages instead: RoguelikeToolkit.DungeonGeneration, which brings
+       HexGrid and Determinism along, and RoguelikeToolkit.Turns. -->
   <ItemGroup>
     <ProjectReference Include="..\..\src\RoguelikeToolkit.DungeonGeneration\RoguelikeToolkit.DungeonGeneration.csproj" />
+    <ProjectReference Include="..\..\src\RoguelikeToolkit.Turns\RoguelikeToolkit.Turns.csproj" />
   </ItemGroup>
 
 </Project>

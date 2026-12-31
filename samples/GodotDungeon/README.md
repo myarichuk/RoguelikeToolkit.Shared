@@ -6,15 +6,22 @@ that they do.
 You need [Godot 4.8 with .NET](https://godotengine.org/download) and the .NET 10 SDK. Open this folder in Godot and press F5.
 
 - **Walk:** `Q` `E` up-left and up-right, `A` `D` left and right, `Z` `C` down-left and down-right.
-- **Travel:** click a hex you have seen.
-- **Goal:** find the blue stairs. They lead to the next level.
+- **Fight:** walk into a goblin. `S` waits a moment.
+- **Travel:** click a hex you have seen. You stop when a goblin comes into view.
+- **Goal:** find the blue stairs. They heal you and lead to the next level.
+
+Goblins sleep until they see you, then chase you. They are slower than you, each by a different amount, so you can outrun them.
 
 The `Seed` property of the `Main` node picks the dungeon.
 
 | File | What it does |
 |---|---|
-| `DungeonGame.cs` | The rules: levels, steps, sight, travel. Does not use Godot at all. |
+| `DungeonGame.cs` | The rules: levels, steps, sight, travel, goblins. Does not use Godot at all. |
+| `Creature.cs` | The player or a goblin. |
 | `Main.cs` | Shows the game and turns input into steps. Holds no rules. |
 | `HexTiles.cs` | Draws the tile set in code. |
+
+`DungeonGame.cs` is also the place to see the packages work together: `TurnQueue` decides who acts, one `HexGoalMap` leads every
+goblin to the player, and `HexFieldOfView` tells which of them have noticed.
 
 Godot's "stairs right" tile layout uses the same axes as `Hex`: tile `x` is `Q` and tile `y` is `R`. Nothing has to be converted.
