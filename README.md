@@ -10,6 +10,7 @@ Small .NET building blocks for roguelike (and other) games. Apache-2.0.
 - `RoguelikeToolkit.Determinism` — building blocks for replayable simulations: a seeded snapshot-able RNG whose `Derive` streams don't depend on how far the parent advanced, and a thread-safe sequenced queue with a single-thread drain.
 - `RoguelikeToolkit.HexGrid` — hex coordinates, rectangular map storage, symmetric field of view, A* and goal maps for turn-based games. Knows nothing about any engine.
 - `RoguelikeToolkit.StateMachine` — FSM with shared context, ordered guarded branches, entry/exit actions. Thread-safe; `Post` from any thread and `Pump` on yours (e.g. Unity's main thread) without the machine knowing about Unity.
+- `RoguelikeToolkit.Turns` — turn scheduler: who acts next when actions take different amounts of time. Deterministic and snapshot-able.
 
 All target `netstandard2.1` (Unity 2021.2+) and depend on nothing outside this repo. Language is capped at C# 9 in `src/` so the shipped DLLs stay runnable on older Unity runtimes. Tests are xUnit under `tests/`.
 
@@ -22,12 +23,13 @@ Unity (UPM), via git URL for now. **Experimental:** the packages ship no `.meta`
 - `https://github.com/myarichuk/RoguelikeToolkit.Shared.git?path=/src/RoguelikeToolkit.EventAggregator`
 - `https://github.com/myarichuk/RoguelikeToolkit.Shared.git?path=/src/RoguelikeToolkit.HexGrid`
 - `https://github.com/myarichuk/RoguelikeToolkit.Shared.git?path=/src/RoguelikeToolkit.StateMachine`
+- `https://github.com/myarichuk/RoguelikeToolkit.Shared.git?path=/src/RoguelikeToolkit.Turns`
 
 (OpenUPM takes over once the packages are registered there. For plain .NET, grab them from NuGet.)
 
 ## Sample
 
-[`samples/GodotDungeon`](samples/GodotDungeon) is a small Godot 4.8 project: walk through generated hex dungeons with field of view and click-to-travel.
+[`samples/GodotDungeon`](samples/GodotDungeon) is a small Godot 4.8 project: explore generated hex dungeons while goblins chase you.
 
 ## Build
 

@@ -5,6 +5,7 @@
     <Project Path="src/RoguelikeToolkit.DungeonGeneration/RoguelikeToolkit.DungeonGeneration.csproj" />
     <Project Path="src/RoguelikeToolkit.HexGrid/RoguelikeToolkit.HexGrid.csproj" />
     <Project Path="src/RoguelikeToolkit.StateMachine/RoguelikeToolkit.StateMachine.csproj" />
+    <Project Path="src/RoguelikeToolkit.Turns/RoguelikeToolkit.Turns.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/RoguelikeToolkit.EventAggregator.Tests/RoguelikeToolkit.EventAggregator.Tests.csproj" />
@@ -12,5 +13,6 @@
     <Project Path="tests/RoguelikeToolkit.DungeonGeneration.Tests/RoguelikeToolkit.DungeonGeneration.Tests.csproj" />
     <Project Path="tests/RoguelikeToolkit.HexGrid.Tests/RoguelikeToolkit.HexGrid.Tests.csproj" />
     <Project Path="tests/RoguelikeToolkit.StateMachine.Tests/RoguelikeToolkit.StateMachine.Tests.csproj" />
+    <Project Path="tests/RoguelikeToolkit.Turns.Tests/RoguelikeToolkit.Turns.Tests.csproj" />
   </Folder>
 </Solution>
