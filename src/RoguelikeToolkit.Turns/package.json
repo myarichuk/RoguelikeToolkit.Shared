@@ -1,7 +1,7 @@
 {
   "name": "com.rogueliketoolkit.turns",
   "displayName": "RoguelikeToolkit Turns",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "unity": "2021.2",
   "description": "Turn scheduler for turn-based games: decides who acts next when actions take different amounts of time.",
   "license": "Apache-2.0",
