@@ -5,6 +5,7 @@
 
 Small .NET building blocks for roguelike (and other) games. Apache-2.0.
 
+- `RoguelikeToolkit.Actions` — parts for game rules: actions, damage and stat modifiers, status effects with ticks, inventories. The formulas stay yours.
 - `RoguelikeToolkit.EventAggregator` — synchronous in-process pub/sub (`EventAggregator`). Thread-safe; publishing allocates nothing.
 - `RoguelikeToolkit.DungeonGeneration` — seeded dungeons of hexagonal rooms, corridors and doors, with every room reachable. Uses `HexGrid` and `Determinism`.
 - `RoguelikeToolkit.Determinism` — building blocks for replayable simulations: a seeded snapshot-able RNG whose `Derive` streams don't depend on how far the parent advanced, and a thread-safe sequenced queue with a single-thread drain.
@@ -18,6 +19,7 @@ All target `netstandard2.1` (Unity 2021.2+) and depend on nothing outside this r
 
 Unity (UPM), via git URL for now. **Experimental:** the packages ship no `.meta` files yet, which Unity may need to import them from an immutable package folder, so this path is unverified:
 
+- `https://github.com/myarichuk/RoguelikeToolkit.Shared.git?path=/src/RoguelikeToolkit.Actions`
 - `https://github.com/myarichuk/RoguelikeToolkit.Shared.git?path=/src/RoguelikeToolkit.Determinism`
 - `https://github.com/myarichuk/RoguelikeToolkit.Shared.git?path=/src/RoguelikeToolkit.DungeonGeneration` (add `Determinism` and `HexGrid` too: Unity does not fetch dependencies of a git package from git)
 - `https://github.com/myarichuk/RoguelikeToolkit.Shared.git?path=/src/RoguelikeToolkit.EventAggregator`
@@ -29,7 +31,7 @@ Unity (UPM), via git URL for now. **Experimental:** the packages ship no `.meta`
 
 ## Sample
 
-[`samples/GodotDungeon`](samples/GodotDungeon) is a small Godot 4.8 project: explore generated hex dungeons while goblins chase you.
+[`samples/GodotDungeon`](samples/GodotDungeon) is a small Godot 4.8 project: explore generated hex dungeons while goblins chase you, and find potions, a sword and armor to survive them.
 
 ## Build
 

@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/RoguelikeToolkit.Actions/RoguelikeToolkit.Actions.csproj" />
     <Project Path="src/RoguelikeToolkit.EventAggregator/RoguelikeToolkit.EventAggregator.csproj" />
     <Project Path="src/RoguelikeToolkit.Determinism/RoguelikeToolkit.Determinism.csproj" />
     <Project Path="src/RoguelikeToolkit.DungeonGeneration/RoguelikeToolkit.DungeonGeneration.csproj" />
@@ -8,6 +9,7 @@
     <Project Path="src/RoguelikeToolkit.Turns/RoguelikeToolkit.Turns.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/RoguelikeToolkit.Actions.Tests/RoguelikeToolkit.Actions.Tests.csproj" />
     <Project Path="tests/RoguelikeToolkit.EventAggregator.Tests/RoguelikeToolkit.EventAggregator.Tests.csproj" />
     <Project Path="tests/RoguelikeToolkit.Determinism.Tests/RoguelikeToolkit.Determinism.Tests.csproj" />
     <Project Path="tests/RoguelikeToolkit.DungeonGeneration.Tests/RoguelikeToolkit.DungeonGeneration.Tests.csproj" />
