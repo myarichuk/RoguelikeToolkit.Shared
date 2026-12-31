@@ -8,8 +8,9 @@
   </PropertyGroup>
 
   <!-- In a game of your own, use the NuGet packages instead: RoguelikeToolkit.DungeonGeneration, which brings
-       HexGrid and Determinism along, and RoguelikeToolkit.Turns. -->
+       HexGrid and Determinism along, RoguelikeToolkit.Turns and RoguelikeToolkit.Actions. -->
   <ItemGroup>
+    <ProjectReference Include="..\..\src\RoguelikeToolkit.Actions\RoguelikeToolkit.Actions.csproj" />
     <ProjectReference Include="..\..\src\RoguelikeToolkit.DungeonGeneration\RoguelikeToolkit.DungeonGeneration.csproj" />
     <ProjectReference Include="..\..\src\RoguelikeToolkit.Turns\RoguelikeToolkit.Turns.csproj" />
   </ItemGroup>
