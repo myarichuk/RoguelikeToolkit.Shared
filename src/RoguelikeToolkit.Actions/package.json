@@ -1,7 +1,7 @@
 {
   "name": "com.rogueliketoolkit.actions",
   "displayName": "RoguelikeToolkit Actions",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "unity": "2021.2",
   "description": "Building blocks for the rules of turn-based games: actions, damage and stat modifiers, status effects and inventories.",
   "license": "Apache-2.0",
